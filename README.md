@@ -21,3 +21,34 @@ Each folder has its own README with run instructions, results and limits.
 - **Pins (checked 2026-12-09).** `compas/requirements.txt` pins interconnected_delta, interconnected_zeta and interconnected_beta at commits dated 2026-09-28. They are 142, 66 and 90 commits behind those repositories on 2026-12-09, and code changed in all three since (VERIFIED from their histories). The comment in that file used to say later commits were README-only, which was false; it now says the code has changed and the report is the same. The example prints the same report, and its 64 tests pass, at the pins and at the then-latest versions (EXECUTED 2026-11-18, with the dataset downloaded once).
 - **Data source.** The COMPAS file is not in this repository. `compas/compas_data.py` downloads it from ProPublica's public `compas-analysis` repository on GitHub the first time the example runs, checks it against a pinned SHA-256, and caches a reduced copy that git ignores. The Apache-2.0 license here covers this repository's code and text, not that data. The source repository has no license file in its top folder (INSPECTED 2026-11-18), and the terms for reusing the data are UNKNOWN. The raw file holds personal details of real people; `compas/README.md` says how that is handled.
 - **Other file.** `MOVED_Elegant_v1.md` is a pointer note: the Elegant criteria moved to the Streamline repository, and the change governor lives in the Elegant (Warden) repository.
+
+## Quick start
+
+Checked 2026-12-09 in a fresh Python 3.13 environment. Each folder's own README has the full instructions.
+
+```bash
+pip install --no-deps -r compas/requirements.txt   # pinned delta, zeta, beta
+pip install pytest                                  # only to run the tests
+python compas/run_compas_audit.py                   # downloads the data once (needs network), prints the report
+python -m pytest compas/tests                       # 62 passed, 2 skipped without the cached dataset
+python -m pytest model_probe/tests                  # 6 passed
+python model_probe/probe.py --controls --assay PATH_TO_ASSAY   # no model, no network
+```
+
+## Evidence by folder
+
+| Folder | Reproducible here | Status |
+|---|---|---|
+| `compas/` | Yes, with network for the first dataset download | EXECUTED (tests and example run 2026-12-09) |
+| `model_probe/` scorer and controls | Yes, with an ASSAY checkout | EXECUTED (tests and controls run 2026-12-09) |
+| `model_probe/` live model results | No, needs provider keys | REPORTED |
+| `watcher_providers/` | No, needs provider keys and the Watcher | REPORTED |
+| `wrap_up_2026-11-14/` | No, a narrative | REPORTED |
+
+## Secrets and network
+
+No key is stored in this repository. `model_probe/probe.py` reads `GROQ_API_KEY`, `GEMINI_API_KEY`, or `CLOUDFLARE_API_TOKEN` with `CLOUDFLARE_ACCOUNT_ID` from the environment, and only for a live run (the `--controls` run needs none). It contacts `api.groq.com`, `generativelanguage.googleapis.com` and `api.cloudflare.com`. `compas/compas_data.py` contacts `raw.githubusercontent.com` once, to download ProPublica's file. The tests make no network calls.
+
+## CI
+
+This repository has no CI workflow (no `.github` folder, checked 2026-12-09), so nothing here is run automatically.
