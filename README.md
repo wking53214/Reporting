@@ -14,11 +14,11 @@ Each folder has its own README with run instructions, results and limits.
 ## Role Within ≡TACK
 
 - **What it is.** A collection of written analyses, two of them with code to reproduce them (see the top of this file), not a library and not part of the stack's runtime.
-- **Authority matrix.** Evaluation, and in part policy definition, evidence generation and evidence verification, all inside its own analyses: `compas/` applies a hand-chosen rule and delta's four-fifths screen to a public dataset, and `model_probe/` scores model answers against the answers ASSAY records, saves each run, and can score saved answers again. None of this gates, enforces or authorizes anything in ≡TACK. No consumer was looked for across the library, so "nothing reads it" is INFERRED from its purpose and was not checked. It consumes other repositories (the interconnected_zeta, beta and delta packages, ASSAY's specimens) as inputs to its analyses. No code here reads WATCHER_MCU: `watcher_providers/` is a written record of a test of it.
+- **Authority matrix.** Evaluation, and in part policy definition, evidence generation and evidence verification, all inside its own analyses: `compas/` applies a hand-chosen rule and delta's four-fifths screen to a public dataset, and `model_probe/` scores model answers against the answers ASSAY records, saves each run, and can score saved answers again. None of this gates, enforces or authorizes anything in ≡TACK. A text search of local clones of the library's other repositories (their `main` branches as last fetched, searched 2026-12-10) found no code that imports or runs anything here; the mentions are prose in BURNISH, WATCHER_MCU and p3-2-governance-research docs, plus one string label in `burnish/criteria.py`. It consumes other repositories (the interconnected_zeta, beta and delta packages, ASSAY's specimens) as inputs to its analyses. No code here reads WATCHER_MCU: `watcher_providers/` is a written record of a test of it.
 - **Does not own.** Any of those repositories' behavior. Findings here describe one run of one analysis and are not guarantees about them.
-- **Depended on by.** UNKNOWN (not inspected here).
-- **Verified versus declared.** `compas/` and `model_probe/` have test suites that were run for this README (EXECUTED 2026-11-15 at `a6c77aa`, Python 3.13: `compas` 62 passed, 2 skipped, which matches its own README for a run without the cached dataset; `model_probe` 6 passed). The live model results in `model_probe/` and `watcher_providers/` were not re-run (they need provider keys that are not available here), so they are REPORTED only. `wrap_up_2026-11-14/` is a narrative and was not re-checked.
-- **Pins (checked 2026-12-09).** `compas/requirements.txt` pins interconnected_delta, interconnected_zeta and interconnected_beta at commits dated 2026-09-28. They are 142, 66 and 90 commits behind those repositories on 2026-12-09, and code changed in all three since (VERIFIED from their histories). The comment in that file used to say later commits were README-only, which was false; it now says the code has changed and the report is the same. The example prints the same report, and its 64 tests pass, at the pins and at the then-latest versions (EXECUTED 2026-11-18, with the dataset downloaded once).
+- **Depended on by.** No importer found (see the search above). Not a proof that no private consumer exists.
+- **Verified versus declared.** `compas/` and `model_probe/` have test suites that were run for this README (REPORTED: run 2026-11-15 at `a6c77aa`, no stored output, Python 3.13: `compas` 62 passed, 2 skipped, which matches its own README for a run without the cached dataset; `model_probe` 6 passed). The live model results in `model_probe/` and `watcher_providers/` were not re-run (they need provider keys that are not available here), so they are REPORTED only. `wrap_up_2026-11-14/` is a narrative and was not re-checked.
+- **Pins (checked 2026-12-10).** `compas/requirements.txt` pins interconnected_delta, interconnected_zeta and interconnected_beta at commits dated 2026-09-28. They are 146, 70 and 94 commits behind the heads of those repositories' `main` branches on 2026-12-10 (`fd00b0f`, `76ce1e3`, `62723fd`), and code changed in all three since (VERIFIED from their histories). The comment in that file used to say later commits were README-only, which was false; it now says the code has changed and the report is the same. The example prints the same report, and its 64 tests pass, at the pins and at the then-latest versions (REPORTED for 2026-11-18, with the dataset downloaded once; no stored output). No run against the current heads is recorded here, so whether the example works with them is UNKNOWN.
 - **Data source.** The COMPAS file is not in this repository. `compas/compas_data.py` downloads it from ProPublica's public `compas-analysis` repository on GitHub the first time the example runs, checks it against a pinned SHA-256, and caches a reduced copy that git ignores. The Apache-2.0 license here covers this repository's code and text, not that data. The source repository has no license file in its top folder (INSPECTED 2026-11-18), and the terms for reusing the data are UNKNOWN. The raw file holds personal details of real people; `compas/README.md` says how that is handled.
 - **Other file.** `MOVED_Elegant_v1.md` is a pointer note: the Elegant criteria moved to the Streamline repository, and the change governor lives in the Elegant (Warden) repository.
 
@@ -35,19 +35,21 @@ python -m pytest model_probe/tests                  # 6 passed
 python model_probe/probe.py --controls --assay PATH_TO_ASSAY   # no model, no network
 ```
 
+`PATH_TO_ASSAY` is a checkout of the ASSAY repository (`git clone https://github.com/wking53214/ASSAY`). `probe.py` also reads it from the `ASSAY` environment variable, and otherwise looks in `../../ASSAY` from the current directory.
+
 ## Evidence by folder
 
 | Folder | Reproducible here | Status |
 |---|---|---|
-| `compas/` | Yes, with network for the first dataset download | EXECUTED (tests and example run 2026-12-09) |
-| `model_probe/` scorer and controls | Yes, with an ASSAY checkout | EXECUTED (tests and controls run 2026-12-09) |
+| `compas/` | Yes, with network for the first dataset download | REPORTED (tests and example run 2026-12-09, no stored output) |
+| `model_probe/` scorer and controls | Yes, with an ASSAY checkout | REPORTED (tests and controls run 2026-12-09, no stored output) |
 | `model_probe/` live model results | No, needs provider keys | REPORTED |
 | `watcher_providers/` | No, needs provider keys and the Watcher | REPORTED |
 | `wrap_up_2026-11-14/` | No, a narrative | REPORTED |
 
 ## Secrets and network
 
-No key is stored in this repository. `model_probe/probe.py` reads `GROQ_API_KEY`, `GEMINI_API_KEY`, or `CLOUDFLARE_API_TOKEN` with `CLOUDFLARE_ACCOUNT_ID` from the environment, and only for a live run (the `--controls` run needs none). It contacts `api.groq.com`, `generativelanguage.googleapis.com` and `api.cloudflare.com`. `compas/compas_data.py` contacts `raw.githubusercontent.com` once, to download ProPublica's file. The tests make no network calls.
+No key is stored in this repository. `model_probe/probe.py` reads `GROQ_API_KEY`, `GEMINI_API_KEY`, or `CLOUDFLARE_API_TOKEN` with `CLOUDFLARE_ACCOUNT_ID` from the environment, and only for a live run (the `--controls` run needs none). It contacts `api.groq.com`, `generativelanguage.googleapis.com` and `api.cloudflare.com`. `compas/compas_data.py` contacts `raw.githubusercontent.com` once, to download ProPublica's file. That URL names the `master` branch, which can change; a changed file fails the pinned SHA-256 check and the run stops with nothing saved. A live `model_probe` run writes its rows and raw answers to `runs/` under the current directory (`--out` changes this); `runs/` is not git-ignored. The tests make no network calls.
 
 ## CI
 
