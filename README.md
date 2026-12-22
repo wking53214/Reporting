@@ -53,4 +53,4 @@ No key is stored in this repository. `model_probe/probe.py` reads `GROQ_API_KEY`
 
 ## CI
 
-This repository has no CI workflow (no `.github` folder, checked 2026-12-09), so nothing here is run automatically.
+`.github/workflows/tests.yml` runs the `compas/` and `model_probe/` tests on Python 3.11, 3.12 and 3.13 for every pull request and every push to `main`. It does not download the COMPAS dataset (two tests skip without it), run the audit example, or call a live model. `watcher_providers/` is not tested.
