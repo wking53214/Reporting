@@ -1,6 +1,7 @@
 # The pipeline the example runs, pinned to the commits it was tested against
-# (the code in these repos has changed since; the example printed the same report at these pins and at the
-# latest versions when checked on 2026-11-18).
+# (the code in these repos has changed since). Use these pins: checked 2026-12-23, the example prints the
+# README's figures here but stops with an error at the newest versions, because interconnected_beta has refused
+# lock results evaluated outside its engine since 2026-11-22 (3f16145).
 #
 # Install with --no-deps. delta and beta each declare zeta/beta as unpinned git
 # dependencies, which pip cannot reconcile with the pins below; the three
