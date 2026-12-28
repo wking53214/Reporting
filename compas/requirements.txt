@@ -9,6 +9,6 @@
 #
 #   pip install --no-deps -r compas/requirements.txt
 #   pip install pytest        # only to run the tests
-delta @ git+https://github.com/wking53214/interconnected_delta@5745b35cc85b42bd1720f0ab74f63c17b551d87f
-zeta @ git+https://github.com/wking53214/interconnected_zeta@6d6210338413dbbdc48637a5c5d6dba7255d332c
-beta @ git+https://github.com/wking53214/interconnected_beta@3bb9c6f8261ea87bb508501f550e755619f2d3bf
+delta @ git+https://github.com/wking53214/interconnected_delta@b9d4d09a91edc0a044adbc05c1d724165d2c95dc
+zeta @ git+https://github.com/wking53214/interconnected_zeta@4435b108fb017bb9777b7647b14bb477637339cd
+beta @ git+https://github.com/wking53214/interconnected_beta@781a816814522a673495b343902bc81a7ece3eed
