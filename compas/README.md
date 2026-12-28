@@ -42,9 +42,9 @@ python compas/run_compas_audit.py
 python -m pytest compas/tests
 ```
 
-`--no-deps` is deliberate: delta and beta declare unpinned git dependencies on
-each other that pip cannot reconcile with the pins, and the three packages need
-nothing else.
+`--no-deps` is deliberate: delta and beta declare git dependencies on zeta and
+beta, at commits one merge earlier than the pins, that pip cannot reconcile with
+the pins, and the three packages need nothing else.
 
 With the dataset cached (run the example once first), the tests give 64 passed.
 Without it, 62 pass and the two tests that need the real file are reported as

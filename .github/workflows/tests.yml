@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
         with:
           python-version: ${{ matrix.python-version }}
-      # --no-deps: delta and beta declare unpinned git dependencies that conflict with these pins.
+      # --no-deps: delta and beta declare git dependencies, one merge commit earlier, that conflict with these pins.
       - run: pip install --no-deps -r compas/requirements.txt
       - run: pip install "pytest>=8"
       # Two compas tests skip here: they need the downloaded dataset, which CI does not fetch.

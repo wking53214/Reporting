@@ -1,11 +1,13 @@
-# The pipeline the example runs, pinned to the commits it was tested against
-# (the code in these repos has changed since). Use these pins: checked 2026-12-23, the example prints the
-# README's figures here but stops with an error at the newest versions, because interconnected_beta has refused
-# lock results evaluated outside its engine since 2026-11-22 (3f16145).
+# The pipeline the example runs, pinned to the commits it was tested against: the heads of the three
+# `main` branches on 2026-12-28 (each commit is dated 2026-12-23). Until that day this file pinned commits
+# dated 2026-09-28. It could not move past 2026-11-22 (3f16145), when interconnected_beta began to refuse
+# lock results evaluated outside its engine, which is what the example handed it. The example now lets
+# beta evaluate the locks. Later commits are not checked.
 #
-# Install with --no-deps. delta and beta each declare zeta/beta as unpinned git
-# dependencies, which pip cannot reconcile with the pins below; the three
-# packages need nothing else, so nothing is lost:
+# Install with --no-deps. delta and beta each declare zeta/beta as git dependencies
+# at the commit just before each pin below (the same files, one merge commit earlier),
+# which pip cannot reconcile with the pins below (EXECUTED 2026-12-28:
+# ResolutionImpossible); the three packages need nothing else, so nothing is lost:
 #
 #   pip install --no-deps -r compas/requirements.txt
 #   pip install pytest        # only to run the tests
