@@ -67,7 +67,7 @@ from delta import (  # noqa: E402
     check_statistical_outcome_equity,
 )
 from delta.obligation import OUTCOME_RESOLVED  # noqa: E402
-from zeta import Combination, Key, KeySet, LockEvaluator, LockRegistry, LockSpec  # noqa: E402
+from zeta import Combination, Key, KeySet, LockRegistry, LockSpec  # noqa: E402
 
 REFERENCE_GROUP = "Caucasian"
 COMPARED = ("African-American", REFERENCE_GROUP)
@@ -118,16 +118,25 @@ def build_decision_registry() -> DecisionRuleRegistry:
 
 
 def build_pipeline():
-    """The Lock evaluator and decision engine for the rule above."""
+    """The Lock evaluator and decision engine for the rule above.
+
+    The evaluator returned is the engine's own. beta evaluates the Locks itself and has refused lock results
+    worked out anywhere else since 3f16145 (2026-11-22), so this example no longer builds a second evaluator.
+    """
     lock_registry = build_lock_registry()
-    return LockEvaluator(lock_registry), DecisionEngine(build_decision_registry(), lock_registry)
+    decision_engine = DecisionEngine(build_decision_registry(), lock_registry)
+    return decision_engine.lock_evaluator, decision_engine
 
 
 def decide_row(row, ts, lock_evaluator, decision_engine):
-    """One defendant through Keys, Locks and the decision engine."""
+    """One defendant through Keys, Locks and the decision engine.
+
+    ``lock_evaluator`` is kept so existing callers do not change, and it is not used: the engine evaluates
+    the Locks from the Keys itself (``decide_from_keys``).
+    """
     subject = f"defendant_{row['id']}"
     keys = detect_keys(row)
-    return decision_engine.decide(subject, keys, lock_evaluator.evaluate_all(subject, keys, ts), ts)
+    return decision_engine.decide_from_keys(subject, keys, ts)
 
 
 def expected_decision(row) -> str:
