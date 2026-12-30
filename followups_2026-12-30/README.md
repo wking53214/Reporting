@@ -18,8 +18,9 @@ Read at `observe-perceive` `a94976c`. Its test suite was not run for this note.
 
 **The finding.** `GatewayAdmissionAdapter()` builds `GovernanceGateway()` with no arguments, and `vertical_slice.py` and
 `demo_why.py` use it that way. The pinned gateway predates both the verifier hook and the PRODUCTION profile, so it
-has no way to check who granted an authority (INSPECTED from the commit list). On current main the same call gets the
-DEVELOPMENT profile, which passes any well-formed authority. Moving the pin alone fixes nothing.
+has no way to check who granted an authority (INSPECTED). Run at both `c507be7` and current main `70092f9`, a default
+gateway accepted an artifact with execute scope and a made-up authority (EXECUTED). Moving the pin alone fixes
+nothing.
 
 **Options.**
 
@@ -54,7 +55,8 @@ instructions and a per-call limit for its own reasons.
   carried between processes, and refuses the two single-host ones under its production profile. 33 tests for the ledger,
   redemption and that refusal passed here (EXECUTED; the Postgres tests were not run). CNS's in-process `DecisionGuard`
   keeps its spent set in memory, and does not need more: a decision is proved by a random key made at process start, so
-  after a restart an old decision is refused as not issued (INSPECTED).
+  after a restart an old decision is refused as not issued (EXECUTED with CNS main `40d7d92`: authorized in one
+  process, pickled, refused in a second).
 - **Production profiles: the `observe-perceive` adapter above does not use one.** A search of the repositories cloned
   for this note also found gateway constructions in a CNS chain script and an `observe-perceive` demo fixture. It is not
   an owner-wide check: most repositories were not cloned, and GitHub code search missed the adapter itself.
