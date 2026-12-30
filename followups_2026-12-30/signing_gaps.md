@@ -28,10 +28,9 @@ to build anything, and not an outside review.
 
 ## Still yours to decide
 
-1. **Who is the second approver?** SIGNET's floor is two, and it cannot tell whether two keys belong to one person. With
-   one founder, an approval rule is either unusable or only looks like two people. Options: recruit a second person;
-   let one person hold both keys for testing only, with nothing real released until a second person joins; or let one
-   person approve real releases and say so in writing. *Recommended: testing only until a second person joins.*
+1. **Second approver: decided (owner, 2026-12-30).** Testing only for now. One person may hold both keys for practice,
+   and nothing real is released until a second person joins. This is a ruling on use, not something any code here
+   enforces.
 2. **One trust list or two?** Options: SIGNET's registry is the source and ZTS's trust root is generated from it; or
    keep two and update both by hand. *Recommended: SIGNET as the source.* A grant issuer then becomes one more SIGNET
    purpose instead of a new program.
