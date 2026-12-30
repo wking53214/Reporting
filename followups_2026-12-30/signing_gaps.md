@@ -9,6 +9,8 @@ to build anything, and not an outside review.
 
 | Question | Answered by |
 |---|---|
+| Who issues approvals | Your earlier ruling: a human-operated issuer |
+| Whether it needs outside review | Your earlier ruling: yes |
 | Where private keys live; who may sign which bytes | SIGNET: a separate process, one purpose per key |
 | Revoking, rotating and recovering keys | SIGNET's signed registry and key recovery runbook |
 | How a person's approval is counted | SIGNET approval rules: at least 2 listed approvers over the exact bytes |
@@ -18,8 +20,9 @@ to build anything, and not an outside review.
 
 ## Not built (work, not a decision)
 
-- **Nothing was found that issues `zts-grant-1` grants** outside tests. ZTS leaves the issuer to the operator, and a
-  code search (not proof of none) found no other producer.
+- **Nothing was found that issues `zts-grant-1` grants.** ZTS leaves the issuer to the operator. In the 30 repositories
+  cloned here, only ZTS's own checker names the format outside tests. The other repositories were not searched: GitHub
+  code search returned nothing even for that checker, so it proves nothing.
 - **The gateway adapter has no caller** and has not run against a real SIGNET.
 - **Two trust lists.** ZTS reads its own trust-root file; SIGNET has its own registry. Nothing links them.
 
@@ -27,14 +30,14 @@ to build anything, and not an outside review.
 
 1. **Who is the second approver?** SIGNET's floor is two, and it cannot tell whether two keys belong to one person. With
    one founder, an approval rule is either unusable or only looks like two people. Options: recruit a second person;
-   or keep approval rules only for irreversible actions and say in writing that one person holds both keys until then.
-   *Recommended: the second, stated openly.*
+   let one person hold both keys for testing only, with nothing real released until a second person joins; or let one
+   person approve real releases and say so in writing. *Recommended: testing only until a second person joins.*
 2. **One trust list or two?** Options: SIGNET's registry is the source and ZTS's trust root is generated from it; or
    keep two and update both by hand. *Recommended: SIGNET as the source.* A grant issuer then becomes one more SIGNET
    purpose instead of a new program.
-3. **Who reviews it from outside?** Enforcer forbids a production verifier in its own repository until issuer authority,
+3. **Who is the outside reviewer?** Enforcer forbids a production verifier in its own repository until issuer authority,
    trust roots, identity binding, revocation, rotation and configuration changes are specified and independently
-   reviewed. No human reviewer is named.
+   reviewed. You have ruled that review is needed; no person was found named for it.
 4. **A second account for the outside anchor.** SIGNET's anchor is built but protects nothing while one account controls
    it and nothing is published.
 
