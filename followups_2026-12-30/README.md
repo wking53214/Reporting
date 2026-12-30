@@ -5,6 +5,11 @@ repository, and nothing here is approved for building. Labels: EXECUTED (run her
 
 ## Note 1: `observe-perceive` is behind on the gates it calls
 
+**Update, 2026-12-30: option A was done and merged (`observe-perceive` #136).** The adapter now refuses to be built without
+an authority check unless the caller passes a named demo switch, and the Gateway, Kernel and CCC pins moved. GEMS was not
+moved (its newest commit requires an older kernel), nor was `requirements-demo.txt`, and the two examples use the demo
+switch. The rest of this note describes the repository before that change.
+
 Read at `observe-perceive` `a94976c`. Its test suite was not run for this note.
 
 | Dependency | Pinned | Commits behind main | What changed in source (INSPECTED) |
