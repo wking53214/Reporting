@@ -8,7 +8,7 @@ Written-up analyses. Two of the five folders (`compas/` and `model_probe/`) carr
 | [`model_probe/`](model_probe/README.md) | A test harness that sends ASSAY's specimens to models from Groq, Gemini and Cloudflare and scores each answer against the answer ASSAY already records. Not part of the stack. |
 | [`watcher_providers/`](watcher_providers/README.md) | A live test of the Watcher's Groq, Gemini and Cloudflare narrators on one record with a trap in it, and what each model did. |
 | [`wrap_up_2026-11-14/`](wrap_up_2026-11-14/README.md) | The day's work in one place: what was asked, built, reverted, learned and left open, with pointers to the evidence. |
-| [`followups_2026-12-30/`](followups_2026-12-30/README.md) | Two design notes (`observe-perceive` pins, the Watcher port) and three loose threads closed out. |
+| [`followups_2026-12-30/`](followups_2026-12-30/README.md) | Design notes (`observe-perceive` pins, the Watcher port, open questions on signed approvals) and loose threads closed out. |
 
 Each folder has its own README with run instructions, results and limits.
 

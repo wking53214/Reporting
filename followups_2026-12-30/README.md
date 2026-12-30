@@ -1,6 +1,6 @@
 # Follow-ups, 2026-12-30
 
-Two read-only design notes and three loose threads left over from the STACK integration work. No code was changed in any
+Three read-only design notes and some loose threads left over from the STACK integration work. No code was changed in any
 repository, and nothing here is approved for building. Labels: EXECUTED (run here), INSPECTED (read), UNKNOWN.
 
 ## Note 1: `observe-perceive` is behind on the gates it calls
@@ -48,6 +48,10 @@ Moving would first mean widening UAI-2's deliberately narrow interface, its spec
 both implementations. The only gain is one fewer provider SDK. A code search found no importer of `watcher.port` outside
 WATCHER_MCU (a search is not proof of none), which is a further reason not to spend on it. Revisit if UAI-2 adds system
 instructions and a per-call limit for its own reasons.
+
+## Note 3: signed approvals
+
+See [signing_gaps.md](signing_gaps.md).
 
 ## Loose threads
 
