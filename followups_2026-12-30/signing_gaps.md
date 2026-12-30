@@ -26,7 +26,7 @@ to build anything, and not an outside review.
 - **The gateway adapter has no caller** and has not run against a real SIGNET.
 - **Two trust lists.** ZTS reads its own trust-root file; SIGNET has its own registry. Nothing links them.
 
-## Still yours to decide
+## Your rulings on what was open
 
 1. **Second approver: decided (owner, 2026-12-30).** Testing only for now. One person may hold both keys for practice,
    and nothing real is released until a second person joins. This is a ruling on use, not something any code here
@@ -34,14 +34,12 @@ to build anything, and not an outside review.
 2. **One trust list: decided (owner, 2026-12-30).** SIGNET's registry is the master and ZTS's trust root is to be
    generated from it, so a key is revoked in one place. The generator is not built. Until it is, both lists are still
    edited by hand.
-3. **Who is the outside reviewer?** Enforcer forbids a production verifier in its own repository until issuer authority,
-   trust roots, identity binding, revocation, rotation and configuration changes are specified and independently
-   reviewed. You have ruled that review is needed; no person was found named for it.
-4. **A second account for the outside anchor.** SIGNET's anchor is built but protects nothing while one account controls
-   it and nothing is published.
+3. **Outside reviewer and second account: decided (owner, 2026-12-30).** Both are found before real use, not now.
+   Real releases wait on them. No person or account is named yet, and no date is set.
 
-Items 1, 3 and 4 each need another person or account. Until then the honest description is: the checks exist, and no one
-outside can vouch for who is behind them.
+Enforcer's own rule still applies: no production verifier in that repository until the items above are specified and
+independently reviewed. Until then the honest description is: the checks exist, and no one outside can vouch for who is
+behind them.
 
 ## One correction to the earlier CLOSEOUT report
 
