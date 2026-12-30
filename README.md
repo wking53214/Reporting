@@ -1,6 +1,6 @@
 # Reporting
 
-Written-up analyses. Two of the four folders (`compas/` and `model_probe/`) carry code to reproduce them. The other two (`watcher_providers/` and `wrap_up_2026-11-14/`) are written records with no code in this repository.
+Written-up analyses. Two of the five folders (`compas/` and `model_probe/`) carry code to reproduce them. The other three (`watcher_providers/`, `wrap_up_2026-11-14/` and `followups_2026-12-30/`) are written records with no code in this repository.
 
 | Folder | What it is |
 |---|---|
@@ -8,6 +8,7 @@ Written-up analyses. Two of the four folders (`compas/` and `model_probe/`) carr
 | [`model_probe/`](model_probe/README.md) | A test harness that sends ASSAY's specimens to models from Groq, Gemini and Cloudflare and scores each answer against the answer ASSAY already records. Not part of the stack. |
 | [`watcher_providers/`](watcher_providers/README.md) | A live test of the Watcher's Groq, Gemini and Cloudflare narrators on one record with a trap in it, and what each model did. |
 | [`wrap_up_2026-11-14/`](wrap_up_2026-11-14/README.md) | The day's work in one place: what was asked, built, reverted, learned and left open, with pointers to the evidence. |
+| [`followups_2026-12-30/`](followups_2026-12-30/README.md) | Two design notes (`observe-perceive` pins, the Watcher port) and three loose threads closed out. |
 
 Each folder has its own README with run instructions, results and limits.
 
