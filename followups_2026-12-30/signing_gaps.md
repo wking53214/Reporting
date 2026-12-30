@@ -31,9 +31,9 @@ to build anything, and not an outside review.
 1. **Second approver: decided (owner, 2026-12-30).** Testing only for now. One person may hold both keys for practice,
    and nothing real is released until a second person joins. This is a ruling on use, not something any code here
    enforces.
-2. **One trust list or two?** Options: SIGNET's registry is the source and ZTS's trust root is generated from it; or
-   keep two and update both by hand. *Recommended: SIGNET as the source.* A grant issuer then becomes one more SIGNET
-   purpose instead of a new program.
+2. **One trust list: decided (owner, 2026-12-30).** SIGNET's registry is the master and ZTS's trust root is to be
+   generated from it, so a key is revoked in one place. The generator is not built. Until it is, both lists are still
+   edited by hand.
 3. **Who is the outside reviewer?** Enforcer forbids a production verifier in its own repository until issuer authority,
    trust roots, identity binding, revocation, rotation and configuration changes are specified and independently
    reviewed. You have ruled that review is needed; no person was found named for it.
